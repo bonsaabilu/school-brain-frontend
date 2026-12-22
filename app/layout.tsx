@@ -18,6 +18,7 @@ export const metadata: Metadata = {
 };
 
 import ToastProvider from "@/components/providers/ToastProvider";
+import { AuthProvider } from "@/providers/AuthProvider";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -27,8 +28,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased scroll-smooth`}
     >
       <body className="min-h-full flex flex-col bg-white text-slate-900">
-        <ToastProvider />
-        {children}
+        <AuthProvider>
+          <ToastProvider />
+          {children}
+        </AuthProvider>
       </body>
     </html>
   );

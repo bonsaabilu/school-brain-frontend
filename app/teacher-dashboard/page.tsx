@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import toast, { Toaster } from 'react-hot-toast';
 import { fetchApi } from '@/lib/api';
+import { RoleGuard } from '@/components/auth/RoleGuard';
 
 import {
     TeacherPortalSidebar,
@@ -547,8 +548,10 @@ function TeacherDashboardSkeleton() {
 
 export default function TeacherDashboardPage() {
     return (
-        <Suspense fallback={<TeacherDashboardSkeleton />}>
-            <TeacherDashboardInner />
-        </Suspense>
+        <RoleGuard allowedRoles={['TEACHER', 'ADMIN', 'SUPER_ADMIN']}>
+            <Suspense fallback={<TeacherDashboardSkeleton />}>
+                <TeacherDashboardInner />
+            </Suspense>
+        </RoleGuard>
     );
 }

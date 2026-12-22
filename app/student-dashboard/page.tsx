@@ -39,6 +39,7 @@ import {
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { fetchApi } from '@/lib/api';
+import { RoleGuard } from '@/components/auth/RoleGuard';
 
 export interface StudentProfileData {
     id: string;
@@ -1212,15 +1213,17 @@ function StudentDashboardContent() {
 
 export default function StudentDashboardPage() {
     return (
-        <Suspense
-            fallback={
-                <div className="min-h-screen bg-[#080C14] flex items-center justify-center text-slate-400 text-sm">
-                    <Loader2 className="h-6 w-6 animate-spin text-sky-400 mr-2" />
-                    <span>Loading Student Portal...</span>
-                </div>
-            }
-        >
-            <StudentDashboardContent />
-        </Suspense>
+        <RoleGuard allowedRoles={['STUDENT', 'ADMIN', 'SUPER_ADMIN']}>
+            <Suspense
+                fallback={
+                    <div className="min-h-screen bg-[#080C14] flex items-center justify-center text-slate-400 text-sm">
+                        <Loader2 className="h-6 w-6 animate-spin text-sky-400 mr-2" />
+                        <span>Loading Student Portal...</span>
+                    </div>
+                }
+            >
+                <StudentDashboardContent />
+            </Suspense>
+        </RoleGuard>
     );
 }

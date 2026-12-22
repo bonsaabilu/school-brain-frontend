@@ -1,9 +1,11 @@
 import React from 'react';
 import Header from "@/components/layout/Header";
 import DashboardShell from "@/components/layout/DashboardShell";
+import { RoleGuard } from "@/components/auth/RoleGuard";
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   return (
+    <RoleGuard>
     <div className="relative min-h-screen bg-[#080C14] text-slate-100 flex flex-col antialiased selection:bg-[#1D70B8] selection:text-white overflow-x-hidden">
       {/* Decorative Dark Dashboard Ambient Background Accents */}
       <div
@@ -33,5 +35,6 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         </DashboardShell>
       </div>
     </div>
+    </RoleGuard>
   );
 }

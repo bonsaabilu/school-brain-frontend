@@ -83,8 +83,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }, [router]);
 
     // Handle user logout
-    const logout = useCallback(() => {
+    const logout = useCallback(async () => {
+        try {
+            await api.post('/auth/logout');
+        } catch {
+            // Best-effort server token revocation
+        }
+        localStorage.removeItem('token');
         localStorage.removeItem('accessToken');
+        localStorage.removeItem('user');
         document.cookie = 'accessToken=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
 
         setState({

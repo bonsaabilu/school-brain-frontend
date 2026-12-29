@@ -47,7 +47,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
                 });
             } catch (error) {
                 // Clear invalid or expired tokens
+                localStorage.removeItem('token');
                 localStorage.removeItem('accessToken');
+                localStorage.removeItem('user');
                 document.cookie = 'accessToken=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
                 setState({ user: null, accessToken: null, isAuthenticated: false, isLoading: false });
             }

@@ -17,6 +17,7 @@ interface RoleGuardProps {
 export function RoleGuard({ allowedRoles, children }: RoleGuardProps) {
   const { isAuthenticated, isLoading, user } = useAuth();
   const router = useRouter();
+  const rolesKey = allowedRoles?.join(',') ?? '';
 
   useEffect(() => {
     if (isLoading) return;
@@ -29,7 +30,8 @@ export function RoleGuard({ allowedRoles, children }: RoleGuardProps) {
     if (allowedRoles && allowedRoles.length > 0 && !allowedRoles.includes(user.role)) {
       router.replace('/403');
     }
-  }, [isLoading, isAuthenticated, user, allowedRoles, router]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isLoading, isAuthenticated, user, rolesKey, router]);
 
   if (isLoading || !isAuthenticated || !user) {
     return (
